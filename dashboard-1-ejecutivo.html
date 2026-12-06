@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SITEC — Dashboard ejecutivo</title>
+<style>
+  :root{--azul:#0369a1;--celeste:#e0f2fe;--verde:#16a34a;--ambar:#d97706;--rojo:#dc2626;--gris:#64748b;--borde:#e2e8f0}
+  *{box-sizing:border-box}
+  body{font-family:system-ui,sans-serif;margin:0;background:#f8fafc;color:#1e293b}
+  header{background:#fff;border-bottom:1px solid var(--borde);padding:16px 28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:1.15rem;margin:0;margin-right:auto}
+  select,button{padding:7px 12px;border:1px solid var(--borde);border-radius:8px;background:#fff;font:inherit;cursor:pointer}
+  main{max-width:1100px;margin:0 auto;padding:24px 28px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:22px}
+  .kpi{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:16px}
+  .kpi small{color:var(--gris)}
+  .kpi b{display:block;font-size:1.7rem;margin:4px 0}
+  .delta{font-size:.82rem;font-weight:600}
+  .up{color:var(--verde)} .down{color:var(--rojo)}
+  .panel{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:20px;margin-bottom:22px}
+  .panel h2{font-size:1rem;margin:0 0 14px}
+  .grid2{display:grid;grid-template-columns:2fr 1fr;gap:22px}
+  @media(max-width:800px){.grid2{grid-template-columns:1fr}}
+  .bar{display:flex;align-items:center;gap:10px;margin:8px 0}
+  .bar label{width:130px;font-size:.85rem;color:var(--gris)}
+  .bar .track{flex:1;background:var(--celeste);border-radius:6px;height:20px;position:relative}
+  .bar .fill{height:100%;border-radius:6px;background:var(--azul);transition:width .5s}
+  .bar span{width:44px;font-size:.85rem;text-align:right}
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--borde)}
+  th{color:var(--gris);font-weight:600}
+  .tag{padding:2px 9px;border-radius:99px;font-size:.75rem;font-weight:600}
+  .t-ok{background:#dcfce7;color:#166534}.t-prog{background:var(--celeste);color:#075985}.t-ret{background:#fee2e2;color:#991b1b}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏛️ SITEC — Resumen ejecutivo</h1>
+  <select id="fArea" onchange="render()">
+    <option value="todas">Todas las áreas</option>
+    <option>Ingeniería</option><option>Administración</option><option>Vinculación</option>
+  </select>
+  <select id="fCiclo" onchange="render()">
+    <option value="2026-2">Ciclo 2026-2</option><option value="2026-1">Ciclo 2026-1</option>
+  </select>
+</header>
+<main>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div class="panel">
+      <h2>Avance por área</h2>
+      <div id="bars"></div>
+    </div>
+    <div class="panel">
+      <h2>Distribución de tareas</h2>
+      <svg id="donut" viewBox="0 0 120 120" width="100%" style="max-width:220px;display:block;margin:0 auto"></svg>
+      <div id="leyenda" style="font-size:.85rem;margin-top:10px"></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Tareas críticas del periodo</h2>
+    <table>
+      <thead><tr><th>Tarea</th><th>Proyecto</th><th>Responsable</th><th>Avance</th><th>Estado</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</main>
+<script>
+const DATA = {
+  "Todas las áreas":[
+    {area:"Ingeniería",avance:72,tareas:18,ok:12,prog:4,ret:2},
+    {area:"Administración",avance:58,tareas:11,ok:6,prog:3,ret:2},
+    {area:"Vinculación",avance:81,tareas:7,ok:5,prog:2,ret:0}],
+  "Ingeniería":[{area:"Ingeniería",avance:72,tareas:18,ok:12,prog:4,ret:2}],
+  "Administración":[{area:"Administración",avance:58,tareas:11,ok:6,prog:3,ret:2}],
+  "Vinculación":[{area:"Vinculación",avance:81,tareas:7,ok:5,prog:2,ret:0}]
+};
+const TAREAS = [
+  ["Levantamiento topográfico bloque C","PCB — Nuevo edificio","M. Ríos",65,"prog"],
+  ["Cierre presupuestal unidad","PMI — Planeación","J. Ortiz",90,"ok"],
+  ["Feria de vinculación 2026","PDU — Comunidad","A. Luna",40,"ret"],
+  ["Mantenimiento servidores","PMI — Soporte","C. Vega",55,"prog"]
+];
+function render(){
+  const rows = DATA[document.getElementById("fArea").value];
+  const tot = rows.reduce((a,r)=>({tareas:a.tareas+r.tareas,ok:a.ok+r.ok,prog:a.prog+r.prog,ret:a.ret+r.ret}),{tareas:0,ok:0,prog:0,ret:0});
+  const avance = Math.round(rows.reduce((a,r)=>a+r.avance*r.tareas,0)/tot.tareas);
+  document.getElementById("kpis").innerHTML = [
+    ["Avance general",avance+"%","▲ 8% vs. periodo anterior","up"],
+    ["Tareas totales",tot.tareas,"▲ 3 proyectos nuevos","up"],
+    ["Al corriente",tot.ok, tot.ok+" completadas","up"],
+    ["En riesgo",tot.ret, tot.ret?"Requieren atención":"Sin riesgos","down"]
+  ].map(([l,v,d,c])=>`<div class="kpi"><small>${l}</small><b>${v}</b><span class="delta ${c}">${d}</span></div>`).join("");
+  document.getElementById("bars").innerHTML = rows.map(r=>
+    `<div class="bar"><label>${r.area}</label><div class="track"><div class="fill" style="width:${r.avance}%"></div></div><span>${r.avance}%</span></div>`).join("");
+  // donut
+  const segs=[[tot.ok,"#16a34a","Al corriente"],[tot.prog,"#0ea5e9","En proceso"],[tot.ret,"#dc2626","En riesgo"]];
+  const total=tot.ok+tot.prog+tot.ret; let acc=0,C=2*Math.PI*45;
+  document.getElementById("donut").innerHTML =
+    `<circle cx="60" cy="60" r="45" fill="none" stroke="#e2e8f0" stroke-width="16"/>`+
+    segs.map(([v,c])=>{const len=v/total*C, s=`<circle cx="60" cy="60" r="45" fill="none" stroke="${c}" stroke-width="16" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-acc}" transform="rotate(-90 60 60)"><title>${v} tareas</title></circle>`;acc+=len;return s}).join("");
+  document.getElementById("leyenda").innerHTML = segs.map(([v,c,l])=>`<span style="margin-right:12px"><span style="color:${c}">●</span> ${l}: ${v}</span>`).join("");
+  document.getElementById("tbody").innerHTML = TAREAS.map(([t,p,r,a,e])=>{
+    const m={ok:["Al corriente","t-ok"],prog:["En proceso","t-prog"],ret:["En riesgo","t-ret"]}[e];
+    return `<tr><td>${t}</td><td>${p}</td><td>${r}</td><td>${a}%</td><td><span class="tag ${m[1]}">${m[0]}</span></td></tr>`}).join("");
+}
+render();
+</script>
+</body>
+</html>

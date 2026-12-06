@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SITEC — Panel analítico oscuro</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:ui-monospace,Menlo,Consolas,monospace;margin:0;background:#0b1120;color:#cbd5e1}
+  header{padding:16px 26px;border-bottom:1px solid #1e293b;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header h1{font-size:1rem;margin:0;margin-right:auto;color:#f1f5f9}
+  .tabs{display:flex;gap:6px}
+  .tabs button{background:none;border:1px solid #1e293b;color:#94a3b8;padding:6px 14px;border-radius:6px;font:inherit;cursor:pointer}
+  .tabs button.on{background:#1e293b;color:#38bdf8;border-color:#38bdf8}
+  main{max-width:1100px;margin:0 auto;padding:24px 26px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .panel{background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:18px}
+  .panel h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin:0 0 14px}
+  .big{grid-column:1/-1}
+  .stat{display:flex;gap:26px;flex-wrap:wrap}
+  .stat div b{display:block;font-size:1.9rem;color:#f1f5f9}
+  .stat div small{color:#64748b}
+  .vbars{display:flex;align-items:flex-end;gap:14px;height:160px;padding-top:10px}
+  .vbars .b{flex:1;background:linear-gradient(180deg,#38bdf8,#0369a1);border-radius:4px 4px 0 0;position:relative;transition:.3s;cursor:pointer}
+  .vbars .b:hover{filter:brightness(1.3)}
+  .vbars .b::after{content:attr(data-mes);position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:.7rem;color:#64748b}
+  .vbars .b::before{content:attr(data-v);position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:.75rem;color:#38bdf8}
+  .vwrap{padding-bottom:26px}
+  svg .line{fill:none;stroke:#22d3ee;stroke-width:2}
+  svg .area{fill:rgb(34 211 238/.12)}
+  .dot{fill:#22d3ee;cursor:pointer}
+  .dot:hover{stroke:#fff;stroke-width:2}
+  .hint{font-size:.72rem;color:#475569;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>◼ SITEC / analítica de indicadores</h1>
+  <div class="tabs" id="tabs">
+    <button class="on" data-tab="general">General</button>
+    <button data-tab="gasto">Gasto</button>
+    <button data-tab="evidencias">Evidencias</button>
+  </div>
+</header>
+<main id="main"></main>
+<script>
+const MESES=["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago"];
+const DATA={
+  general:{titulo:"Tareas cerradas por mes",vals:[12,18,9,24,31,22,27,19],
+    lineas:[40,52,48,61,70,66,74,79],lineaLabel:"% avance global"},
+  gasto:{titulo:"Gasto real vs presupuesto (miles)",vals:[80,120,95,140,110,150,130,160],
+    lineas:[100,100,120,120,140,140,160,160],lineaLabel:"Presupuesto acumulado"},
+  evidencias:{titulo:"Evidencias cargadas por mes",vals:[30,44,28,51,60,48,55,62],
+    lineas:[10,22,35,40,58,70,85,95],lineaLabel:"Ratio de cumplimiento"}
+};
+document.getElementById("tabs").addEventListener("click",e=>{
+  if(e.target.tagName!=="BUTTON")return;
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.remove("on"));
+  e.target.classList.add("on"); render(e.target.dataset.tab);
+});
+function render(tab){
+  const d=DATA[tab];
+  const max=Math.max(...d.vals,...d.lineas);
+  const pts=d.lineas.map((v,i)=>[40+i*(560/(d.lineas.length-1)),170-(v/max)*150]);
+  const path=pts.map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join(" ");
+  document.getElementById("main").innerHTML=`
+  <div class="panel big"><div class="stat">
+    <div><small>${d.titulo} — total</small><b>${d.vals.reduce((a,b)=>a+b,0)}</b></div>
+    <div><small>Último mes</small><b>${d.vals.at(-1)}</b></div>
+    <div><small>Tendencia</small><b style="color:#22d3ee">${d.lineas.at(-1)>d.lineas[0]?"▲ alcista":"▼ bajista"}</b></div>
+    <div><small>${d.lineaLabel}</small><b>${d.lineas.at(-1)}%</b></div>
+  </div></div>
+  <div class="panel"><h2>${d.titulo}</h2>
+    <div class="vwrap"><div class="vbars">${d.vals.map((v,i)=>
+      `<div class="b" style="height:${(v/max)*100}%" data-mes="${MESES[i]}" data-v="${v}"></div>`).join("")}</div></div>
+  </div>
+  <div class="panel"><h2>${d.lineaLabel}</h2>
+    <svg viewBox="0 0 620 190" width="100%">
+      <path class="area" d="${path} L600 170 L40 170 Z"/>
+      <path class="line" d="${path}"/>
+      ${pts.map((p,i)=>`<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="4"><title>${MESES[i]}: ${d.lineas[i]}</title></circle>`).join("")}
+    </svg>
+    <p class="hint">Pasa el cursor sobre los puntos y barras para ver valores.</p>
+  </div>`;
+}
+render("general");
+</script>
+</body>
+</html>
