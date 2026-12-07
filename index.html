@@ -2,24 +2,173 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Prueba 04 — Dashboards SITEC</title>
-<style>
-  body{font-family:system-ui,sans-serif;max-width:720px;margin:60px auto;padding:0 20px;color:#1e293b}
-  h1{margin-bottom:4px}
-  p.sub{color:#64748b;margin-top:0}
-  a.card{display:block;border:1px solid #e2e8f0;border-radius:12px;padding:16px 20px;margin:12px 0;text-decoration:none;color:inherit;transition:.15s}
-  a.card:hover{border-color:#0ea5e9;transform:translateX(4px)}
-  a.card b{display:block;margin-bottom:2px}
-  a.card span{color:#64748b;font-size:.9em}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCEN — Ingeniería que transforma</title>
+<meta name="description" content="ARCEN: empresa chilena de ingeniería y desarrollo tecnológico. Soluciones digitales robustas, seguras y escalables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<h1>Prueba 04 — Dashboards SITEC</h1>
-<p class="sub">5 maquetas con diseños distintos e interactivos (datos ficticios)</p>
-<a class="card" href="dashboard-1-ejecutivo.html"><b>1. Dashboard ejecutivo</b><span>KPIs, gráfico SVG y filtros por área — estilo claro institucional</span></a>
-<a class="card" href="dashboard-2-kanban.html"><b>2. Tablero Kanban de tareas</b><span>Columnas por estado con arrastrar y soltar, filtros y contador</span></a>
-<a class="card" href="dashboard-3-oscuro-analitico.html"><b>3. Analítico modo oscuro</b><span>Indicadores con gráficos de barras y líneas, panel oscuro denso</span></a>
-<a class="card" href="dashboard-4-proyecto.html"><b>4. Ficha de proyecto</b><span>Progreso, tabla de tareas con búsqueda, estados y paginación</span></a>
-<a class="card" href="dashboard-5-compacto.html"><b>5. Compacto móvil-primero</b><span>Tarjetas apiladas, selector de periodo y lista de pendientes</span></a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#">ARCEN<span class="logo-dot"></span></a>
+    <nav>
+      <a href="#manifesto">Manifiesto</a>
+      <a href="#areas">Servicios</a>
+      <a href="#principios">Principios</a>
+      <a class="btn btn-nav" href="#contacto">Iniciar un proyecto</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-top">
+    <h1 class="hero-title">Ingeniería que<br>transforma.</h1>
+    <div class="dim" aria-hidden="true"><span class="dim-cap"></span><span class="dim-line"></span><span class="dim-cap"></span></div>
+    <p class="hero-sub">Diseñamos, construimos e implementamos soluciones digitales para que personas, empresas e instituciones evolucionen, optimicen sus procesos y enfrenten la transformación digital.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#areas">Ver servicios</a>
+      <a class="btn btn-ghost" href="#manifesto">Leer el manifiesto</a>
+    </div>
+  </div>
+  <div class="wrap hero-word">
+    <p class="word-eq" aria-label="ARCEN: ARC (arquitectura) más EN (ingeniería)">
+      <span>ARC</span><span class="op">+</span><span>EN</span>
+    </p>
+    <div class="wordmark" aria-hidden="true"><span class="wl">A</span><span class="wl">R</span><span class="wl">C</span><span class="wl">E</span><span class="wl">N</span></div>
+    <div class="word-dim" aria-hidden="true">
+      <span class="wd-cap"></span><span class="wd-line"></span><span class="wd-cap"></span>
+      <span class="wd-label">5 letras · trazo 02</span>
+    </div>
+  </div>
+</section>
+
+<section id="manifesto" class="section">
+  <div class="wrap">
+    <header class="s-head reveal"><span class="s-ref">S.01</span><h2>Manifiesto</h2></header>
+    <div class="manifest">
+      <div class="m-row reveal">
+        <span class="m-num">01</span>
+        <div>
+          <h3>Misión</h3>
+          <p>Diseñar, desarrollar e implementar soluciones tecnológicas innovadoras, eficientes y escalables, para convertir la tecnología en una herramienta accesible, útil y transformadora.</p>
+        </div>
+      </div>
+      <div class="m-row reveal">
+        <span class="m-num">02</span>
+        <div>
+          <h3>Visión</h3>
+          <p>Consolidarnos como empresa chilena referente en ingeniería de software e innovación, con un ecosistema de productos y servicios propios y presencia nacional e internacional.</p>
+        </div>
+      </div>
+      <div class="m-row reveal">
+        <span class="m-num">03</span>
+        <div>
+          <h3>Propósito</h3>
+          <p>Transformar desafíos en oportunidades mediante la ingeniería y la tecnología: reducir la distancia entre los problemas del mundo real y lo que la tecnología permite.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="areas" class="section section-alt">
+  <div class="wrap">
+    <header class="s-head reveal"><span class="s-ref">S.02</span><h2>Áreas de negocio</h2></header>
+    <p class="lead reveal">Somos una empresa multidisciplinaria que combina ingeniería de software, arquitectura de sistemas e inteligencia artificial para construir soluciones robustas, seguras y escalables.</p>
+    <ol class="areas reveal">
+      <li><span class="a-num">01</span><h3>Desarrollo de software</h3><p>Aplicaciones web, móviles y de escritorio, sistemas empresariales, plataformas de gestión y APIs a medida.</p></li>
+      <li><span class="a-num">02</span><h3>Inteligencia artificial</h3><p>Asistentes inteligentes, agentes autónomos, modelos de lenguaje y automatización integrada a sistemas existentes.</p></li>
+      <li><span class="a-num">03</span><h3>Productos digitales y SaaS</h3><p>Plataformas propias para resolver necesidades comunes de distintos sectores, con modelos de servicio escalables.</p></li>
+      <li><span class="a-num">04</span><h3>Automatización de procesos</h3><p>Digitalización de operaciones, eliminación de tareas repetitivas e integración de herramientas empresariales.</p></li>
+      <li><span class="a-num">05</span><h3>Infraestructura y Cloud</h3><p>Arquitecturas de servidores, infraestructura local y en la nube, contenedores, despliegues automatizados y monitoreo.</p></li>
+      <li><span class="a-num">06</span><h3>Integración de sistemas</h3><p>Conexión entre plataformas, bases de datos y sistemas empresariales para un intercambio eficiente de información.</p></li>
+      <li><span class="a-num">07</span><h3>Inteligencia de negocios y datos</h3><p>Dashboards, sistemas de indicadores y herramientas de análisis para apoyar la toma de decisiones.</p></li>
+      <li><span class="a-num">08</span><h3>Consultoría tecnológica</h3><p>Transformación digital, arquitectura de software, planificación tecnológica y modernización de sistemas existentes.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="principios" class="section">
+  <div class="wrap">
+    <header class="s-head reveal"><span class="s-ref">S.03</span><h2>Principios de trabajo</h2></header>
+    <div class="principles">
+      <div class="p-item reveal">
+        <span class="p-mark" aria-hidden="true">§</span>
+        <div>
+          <h3>Excelencia técnica</h3>
+          <p>Buenas prácticas de ingeniería, calidad de software, seguridad y responsabilidad en cada solución.</p>
+        </div>
+      </div>
+      <div class="p-item reveal">
+        <span class="p-mark" aria-hidden="true">§</span>
+        <div>
+          <h3>Innovación constante</h3>
+          <p>Exploramos nuevas tecnologías y metodologías para anticiparnos a los desafíos del futuro.</p>
+        </div>
+      </div>
+      <div class="p-item reveal">
+        <span class="p-mark" aria-hidden="true">§</span>
+        <div>
+          <h3>Compromiso</h3>
+          <p>Asumimos cada proyecto con responsabilidad, transparencia y dedicación: nuestras soluciones forman parte del crecimiento de nuestros clientes.</p>
+        </div>
+      </div>
+      <div class="p-item reveal">
+        <span class="p-mark" aria-hidden="true">§</span>
+        <div>
+          <h3>Confianza y transparencia</h3>
+          <p>Relaciones basadas en la comunicación, la honestidad, el cumplimiento de compromisos y el uso responsable de la tecnología.</p>
+        </div>
+      </div>
+      <div class="p-item reveal">
+        <span class="p-mark" aria-hidden="true">§</span>
+        <div>
+          <h3>Evolución continua</h3>
+          <p>Diseñamos soluciones preparadas para adaptarse, crecer y evolucionar con la tecnología.</p>
+        </div>
+      </div>
+      <div class="p-item reveal">
+        <span class="p-mark" aria-hidden="true">§</span>
+        <div>
+          <h3>Tecnología centrada en las personas</h3>
+          <p>Pensamos en quienes usan los sistemas: accesibilidad, usabilidad y generación de valor real.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="cta">
+  <div class="wrap">
+    <p class="cta-ref">S.04</p>
+    <h2>¿Un desafío que resolver?</h2>
+    <p class="cta-sub">Contanos qué está frenando tu operación y armamos juntos el plan.</p>
+    <a class="btn btn-light" href="mailto:contacto@arcen.cl">contacto@arcen.cl</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="logo" href="#">ARCEN<span class="logo-dot"></span></a>
+    <span class="footer-meta">Santiago de Chile · © 2025</span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 3) * 70 + 'ms';
+    io.observe(el);
+  });
+</script>
+
 </body>
 </html>
